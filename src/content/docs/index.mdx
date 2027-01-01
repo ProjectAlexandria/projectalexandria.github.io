@@ -60,7 +60,7 @@ You point it at a folder (or a GitHub organisation or GitLab group), it runs one
 ## What you need
 
 - Docker with the Compose plugin (or a Kubernetes cluster).
-- Several GB of free RAM and a few CPU cores for the compose stack (18 containers, 14 of them JVMs).
+- A large host for the compose stack (18 containers, 14 of them JVMs). An 8-core / 15 GB host was overloaded during start-up, so plan for more than that. The real minimum has not been measured yet.
 - A folder with at least one project, or a read-only access token for GitHub or GitLab.
 
 ## Pick your path

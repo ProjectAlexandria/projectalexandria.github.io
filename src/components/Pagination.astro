@@ -1,0 +1,17 @@
+---
+import Default from '@astrojs/starlight/components/Pagination.astro';
+const { entry, pagination } = Astro.locals.starlightRoute;
+const { prev, next } = pagination;
+const onPath = Boolean(entry.data.path);
+---
+{onPath ? (
+  <div class="path-pagination">
+    {next && <a class="primary" href={next.href} rel="next">Next: {next.label}</a>}
+    {prev && <a class="back" href={prev.href} rel="prev">Back</a>}
+  </div>
+) : <Default><slot /></Default>}
+<style>
+  .path-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+  .primary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--s-4); background: var(--c-accent); color: var(--c-on-accent); border-radius: var(--r-1); font-weight: 600; text-decoration: none; }
+  .back { color: var(--c-accent); }
+</style>

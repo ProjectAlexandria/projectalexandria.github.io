@@ -1,0 +1,28 @@
+---
+interface Props { step: number; of: number; label: string }
+const { step, of, label } = Astro.props;
+const stops = ['Start here', 'Quickstart / Kubernetes', 'First analysis', 'Next steps'];
+---
+<nav class="path-rail" aria-label="Guided path">
+  <p class="shelfmark">A-{step} · STEP {step} OF {of} · {label}</p>
+  <ol>
+    {stops.map((s, i) => {
+      const n = i + 1;
+      return (
+        <li aria-current={n === step ? 'step' : undefined} class:list={{ done: n < step }}>
+          <span class="marker" aria-hidden="true">{n < step ? '✓' : n}</span>
+          <span class="name">{s}{n < step && <span class="sr-only"> (done)</span>}</span>
+        </li>
+      );
+    })}
+  </ol>
+</nav>
+<style>
+  .shelfmark { font-family: var(--sl-font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ink-3); margin: 0 0 var(--s-2); }
+  ol { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; font-size: var(--text-small); }
+  li { display: flex; align-items: center; gap: var(--s-2); color: var(--c-ink-2); }
+  .marker { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid var(--c-rule); font-family: var(--sl-font-mono); font-size: 0.75rem; }
+  li[aria-current='step'] { color: var(--c-accent); font-weight: 700; }
+  li[aria-current='step'] .marker { background: var(--c-accent); color: var(--c-on-accent); border-color: var(--c-accent); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

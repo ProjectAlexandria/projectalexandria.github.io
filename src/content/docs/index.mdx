@@ -1,0 +1,54 @@
+---
+title: Start here
+description: Project Alexandria scans your source projects for dependencies, licenses and Dockerfiles. Run it yourself with docker compose.
+template: splash
+path: { step: 1, of: 4, label: "Start here" }
+hero:
+  tagline: Alexandria scans your projects for dependencies, licenses and Dockerfiles, and keeps the result in PostgreSQL.
+  actions:
+    - text: Start the quickstart
+      link: /quickstart/
+      variant: primary
+    - text: Deploying to Kubernetes instead?
+      link: /kubernetes/
+      variant: minimal
+---
+
+## What it does
+
+Alexandria looks at your source projects and records what it finds: **Maven and npm dependencies, their licenses, and the base images in your Dockerfiles**. The result is stored in a PostgreSQL database that you can query or chart.
+
+```mermaid
+flowchart LR
+  A[Your projects<br/>folder, GitHub, GitLab] --> B[Workflow engine<br/>+ analysis workers]
+  B --> C[(PostgreSQL)]
+```
+
+You point it at a folder (or a GitHub organisation or GitLab group), it runs one analysis per project version, and the rows land in the database.
+
+## What you need
+
+- Docker with the Compose plugin (or a Kubernetes cluster).
+- Several GB of free RAM and a few CPU cores for the compose stack (18 containers, 14 of them JVMs).
+- A folder with at least one project, or a read-only access token for GitHub or GitLab.
+
+## Pick your path
+
+| I want to… | Go to |
+|---|---|
+| Try it on one machine | [Quickstart: docker-compose](/quickstart/) |
+| Run it on a cluster | [Deploy on Kubernetes](/kubernetes/) |
+
+Both end at [Your first analysis](/first-analysis/). Allow about 20 minutes.
+
+## After the quickstart you will have
+
+1. A running Alexandria stack.
+2. One finished analysis.
+3. Its result in PostgreSQL.
+
+## Understand it (when you want to)
+
+- [Architecture](/understand/architecture/)
+- [Configuration reference](/understand/configuration/)
+- [Services](/understand/services/)

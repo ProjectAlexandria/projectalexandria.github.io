@@ -1,0 +1,9 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import PathRail from './PathRail.astro';
+import CatalogueCard from './CatalogueCard.astro';
+const { path, card } = Astro.locals.starlightRoute.entry.data;
+---
+{path && <PathRail {...path} />}
+<Default><slot /></Default>
+{card && <CatalogueCard {...card} />}

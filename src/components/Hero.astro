@@ -13,7 +13,7 @@ const shelves = [
 {isNotFound ? (
   <div class="not-found">
     <p class="shelfmark">A-404 · NOT ON THE SHELF</p>
-    <h1 id={PAGE_TITLE_ID} data-page-title>That page isn't on the shelf.</h1>
+    <h1 id={PAGE_TITLE_ID} data-page-title>That page isn’t on the shelf.</h1>
     <p class="tagline">The address may have moved or never existed. Use search in the header, or start from one of these.</p>
     <nav aria-label="Where to go next">
       <ul class="shelves">
@@ -39,6 +39,7 @@ const shelves = [
 <style>
   .not-found { padding-block: var(--s-8); }
   .shelves { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-4); }
+  @media (max-width: 37.5rem) { .shelves { flex-direction: column; flex-wrap: nowrap; gap: var(--s-2); } }
   .shelves a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--c-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
   .hero { display: grid; gap: var(--s-7); grid-template-columns: 1fr; align-items: center; padding-block: var(--s-8); }
   @media (min-width: 72rem) { .hero { grid-template-columns: 7fr 5fr; } }

@@ -29,3 +29,13 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; }
 
 /* Long identifiers in tables must wrap instead of scrolling. */
 .sl-markdown-content td code, .sl-markdown-content th code { overflow-wrap: anywhere; }
+
+/* Diagrams: a wide variant for desktop, a stacked variant below 600px so labels stay >= 12px. */
+.diagram-narrow { display: none; max-width: 22rem; margin-inline: auto; }
+@media (max-width: 37.5rem) {
+  .diagram-wide { display: none; }
+  .diagram-narrow { display: block; }
+}
+/* Diagrams that cannot stack scroll sideways inside a focusable, labelled region. */
+.diagram-scroll { overflow-x: auto; }
+.diagram-scroll > svg { display: block; }

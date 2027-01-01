@@ -1,8 +1,27 @@
 ---
 import { LinkButton } from '@astrojs/starlight/components';
 const PAGE_TITLE_ID = '_top';
-const { tagline, actions = [] } = Astro.locals.starlightRoute.entry.data.hero ?? {};
+const { id, entry } = Astro.locals.starlightRoute;
+const { tagline, actions = [] } = entry.data.hero ?? {};
+const isNotFound = id === '404';
+const shelves = [
+  { text: 'Start here', href: '/' },
+  { text: 'Quickstart', href: '/quickstart/' },
+  { text: 'Understand it', href: '/understand/architecture/' },
+];
 ---
+{isNotFound ? (
+  <div class="not-found">
+    <p class="shelfmark">A-404 · NOT ON THE SHELF</p>
+    <h1 id={PAGE_TITLE_ID} data-page-title>That page isn't on the shelf.</h1>
+    <p class="tagline">The address may have moved or never existed. Use search in the header, or start from one of these.</p>
+    <nav aria-label="Where to go next">
+      <ul class="shelves">
+        {shelves.map((l) => <li><a href={l.href}>{l.text}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+) : (
 <div class="hero">
   <div class="copy">
     <p class="shelfmark">A-0 · PROJECT ALEXANDRIA</p>
@@ -16,7 +35,11 @@ const { tagline, actions = [] } = Astro.locals.starlightRoute.entry.data.hero ??
     <pre><code>$ docker compose up -d</code></pre>
   </div>
 </div>
+)}
 <style>
+  .not-found { padding-block: var(--s-8); }
+  .shelves { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s-4); }
+  .shelves a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--c-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
   .hero { display: grid; gap: var(--s-7); grid-template-columns: 1fr; align-items: center; padding-block: var(--s-8); }
   @media (min-width: 72rem) { .hero { grid-template-columns: 7fr 5fr; } }
   .shelfmark { font-family: var(--sl-font-mono); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--c-ink-3); margin: 0; }

@@ -15,6 +15,7 @@ export default defineConfig({
         Hero: './src/components/Hero.astro',
         PageTitle: './src/components/PageTitle.astro',
         Pagination: './src/components/Pagination.astro',
+        Search: './src/components/Search.astro',
       },
       expressiveCode: {
         themes: ['github-dark-high-contrast', 'github-light-high-contrast'],

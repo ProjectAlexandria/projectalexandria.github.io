@@ -1,0 +1,25 @@
+---
+import Default from '@astrojs/starlight/components/Search.astro';
+---
+<Default><slot /></Default>
+<script>
+  // Starlight's search button shows "Search" plus a shortcut hint but is labelled only "Search" (WCAG 2.5.3 Label in Name).
+  // Make the accessible name contain the visible text, including the shortcut once Starlight has set it.
+  const label = () => {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-open-modal]')) {
+      const word = button.querySelector('span')?.textContent?.trim() ?? '';
+      const keys = [...button.querySelectorAll('kbd kbd')].map((k) => k.textContent?.trim()).join(' ');
+      if (!word) continue;
+      button.setAttribute('aria-label', `${word} ${keys}`.trim());
+      // Whitespace between the parts lets text-matching tools read "Search Ctrl K" instead of "SearchCtrlK".
+      const hint = button.querySelector('kbd');
+      if (hint && !hint.dataset.spaced) {
+        hint.dataset.spaced = '1';
+        hint.before(' ');
+        hint.querySelectorAll(':scope > kbd:not(:first-child)').forEach((k) => k.before(' '));
+      }
+    }
+  };
+  label();
+  window.addEventListener('load', label);
+</script>

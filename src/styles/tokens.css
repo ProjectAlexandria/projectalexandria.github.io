@@ -61,3 +61,16 @@
   --sl-color-hairline-shade: var(--c-rule-soft);
   --sl-color-bg-accent: var(--c-accent);
 }
+
+/* No Starlight default blue: asides use the warm palette. */
+:root {
+  --sl-color-blue-low: var(--c-paper-2);
+  --sl-color-blue: var(--c-rule);
+  --sl-color-blue-high: var(--c-ink);
+  --sl-color-orange-low: var(--c-paper-2);
+  --sl-color-orange: var(--c-warn);
+  --sl-color-orange-high: var(--c-ink);
+  --sl-color-green-low: var(--c-paper-2);
+  --sl-color-green: var(--c-ok);
+  --sl-color-green-high: var(--c-ink);
+}

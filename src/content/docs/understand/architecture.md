@@ -5,37 +5,7 @@ description: "The mental model in one page: who starts an analysis, who does the
 
 Alexandria is a set of small Spring Boot services around a BPMN workflow engine. **Initiators start a process, workers pull tasks by topic, and everyone shares one database, one folder and one configuration server.**
 
-```mermaid
-flowchart LR
-  subgraph Initiators
-    FS[filesystem-initiator]
-    GH[github-initiator]
-    GL[gitlab-initiator]
-  end
-  CFG[config-server]
-  WE["workflow-engine<br/>(Operaton, Camunda 7 REST)"]
-  subgraph Workers
-    MI[module-identification]
-    DA[dockerfile-analyzer]
-    MA[maven-analyzer]
-    ML[maven-license]
-    NA[npm-analyzer]
-    NL[npm-license]
-    CL[cleanup]
-  end
-  DB[(PostgreSQL)]
-  VOL[/shared folder/]
-  Initiators -- start process --> WE
-  Workers -- poll topics --> WE
-  Initiators -- write project files --> VOL
-  Workers -- read / delete --> VOL
-  Initiators --> DB
-  Workers --> DB
-  WE --> DB
-  CFG -. config .-> Initiators
-  CFG -. config .-> Workers
-  CFG -. config .-> WE
-```
+<figure class="diagram"><svg role="img" aria-labelledby="arch-title arch-desc" viewBox="0 0 520 800" width="100%" fill="none" stroke="currentColor" stroke-width="1.5" font-family="var(--sl-font-mono)" font-size="12" style="max-width:520px"><title id="arch-title">System overview</title><desc id="arch-desc">Three initiators (filesystem, GitHub, GitLab) start a process in the workflow-engine and write project files to the shared folder. Seven workers poll the engine for tasks by topic and read from and delete in the shared folder. Initiators, workers and the engine all use the PostgreSQL database. The config-server supplies configuration to the initiators, the workers and the engine.</desc><defs><marker id="arch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none" /></marker></defs><rect x="50" y="10" width="220" height="34" rx="2" fill="var(--c-paper-2)" /><text x="160" y="32" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">config-server</text><rect x="50" y="80" width="220" height="142" rx="2" stroke="var(--c-rule)" /><text x="62" y="98" fill="currentColor" stroke="none" font-weight="600">Initiators</text><rect x="62" y="110" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="128" text-anchor="middle" fill="currentColor" stroke="none">filesystem-initiator</text><rect x="62" y="144" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="162" text-anchor="middle" fill="currentColor" stroke="none">github-initiator</text><rect x="62" y="178" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="196" text-anchor="middle" fill="currentColor" stroke="none">gitlab-initiator</text><rect x="50" y="290" width="220" height="56" rx="2" fill="var(--c-paper-2)" /><text x="160" y="313" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600" font-size="13">workflow-engine</text><text x="160" y="333" text-anchor="middle" fill="currentColor" stroke="none">(Operaton, Camunda 7 REST)</text><rect x="50" y="410" width="220" height="274" rx="2" stroke="var(--c-rule)" /><text x="62" y="428" fill="currentColor" stroke="none" font-weight="600">Workers</text><rect x="62" y="440" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="458" text-anchor="middle" fill="currentColor" stroke="none">module-identification</text><rect x="62" y="474" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="492" text-anchor="middle" fill="currentColor" stroke="none">dockerfile-analyzer</text><rect x="62" y="508" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="526" text-anchor="middle" fill="currentColor" stroke="none">maven-analyzer</text><rect x="62" y="542" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="560" text-anchor="middle" fill="currentColor" stroke="none">maven-license</text><rect x="62" y="576" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="594" text-anchor="middle" fill="currentColor" stroke="none">npm-analyzer</text><rect x="62" y="610" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="628" text-anchor="middle" fill="currentColor" stroke="none">npm-license</text><rect x="62" y="644" width="196" height="28" rx="2" fill="var(--c-paper-2)" /><text x="160" y="662" text-anchor="middle" fill="currentColor" stroke="none">cleanup</text><path d="M110 222 V288" marker-end="url(#arch-a)" /><text x="120" y="260" fill="currentColor" stroke="none">start process</text><path d="M110 410 V348" marker-end="url(#arch-a)" /><text x="120" y="384" fill="currentColor" stroke="none">poll topics</text><g stroke-dasharray="3 4"><path d="M50 27 H22 V547 M22 151 H48 M22 318 H48 M22 547 H48" /><path d="M22 151 H48" marker-end="url(#arch-a)" /><path d="M22 318 H48" marker-end="url(#arch-a)" /><path d="M22 547 H48" marker-end="url(#arch-a)" /></g><text x="12" y="300" text-anchor="middle" fill="currentColor" stroke="none" transform="rotate(-90 12 300)">config</text><path d="M380 500 H510 L498 544 H368 z" fill="var(--c-paper-2)" /><text x="439" y="526" text-anchor="middle" fill="currentColor" stroke="none">shared folder</text><path d="M270 100 H439 V498" marker-end="url(#arch-a)" /><text x="300" y="94" fill="currentColor" stroke="none">write project files</text><path d="M270 590 H439 V546" marker-end="url(#arch-a)" /><text x="300" y="584" fill="currentColor" stroke="none">read / delete</text><path d="M270 205 H290 M270 330 H290 M270 670 H290 M290 205 V752 H272" marker-end="url(#arch-a)" /><path d="M50 730 V780 a110 10 0 0 0 220 0 V730 a110 10 0 0 0 -220 0 a110 10 0 0 0 220 0" fill="var(--c-paper-2)" /><text x="160" y="762" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600" font-size="13">PostgreSQL</text></svg></figure>
 
 There is no shared library. Services are coupled only through the engine topics and process variables, the database schema, the shared folder and the configuration. Every service is described on its own page: [Services](/understand/services/).
 
@@ -46,23 +16,7 @@ There is no shared library. Services are coupled only through the engine topics 
 3. It starts the process `alexandria-default` in the engine. The **business key is the analysis id**.
 4. The engine runs the process below. Each **worker** polls for its topic, works in `/alexandriadata/<business-key>` and completes the task.
 
-```mermaid
-flowchart TD
-  S((start)) --> P{parallel split}
-  P --> MI[maven-module-identification]
-  P --> NI[npm-project-identification]
-  P --> DA[dockerfile-analysis]
-  MI --> GM{"Maven modules found?"}
-  GM -- yes --> MA[maven-analysis] --> ML[maven-license-analysis] --> J1(( ))
-  GM -- no --> J1
-  NI --> GN{"npm projects found?"}
-  GN -- yes --> NA[npm-analysis] --> NL[npm-license-analysis] --> J2(( ))
-  GN -- no --> J2
-  DA --> J{parallel join}
-  J1 --> J
-  J2 --> J
-  J --> CL[cleanup] --> E((end))
-```
+<figure class="diagram"><svg role="img" aria-labelledby="flow2-title flow2-desc" viewBox="0 0 360 960" width="100%" fill="none" stroke="currentColor" stroke-width="1.5" font-family="var(--sl-font-mono)" font-size="12" style="max-width:360px"><title id="flow2-title">The alexandria-default process</title><desc id="flow2-desc">After start, a parallel split runs three branches at once. Branch one: maven-module-identification, then a gateway asking whether Maven modules were found; if yes, maven-analysis then maven-license-analysis, otherwise both are skipped. Branch two: npm-project-identification, then a gateway asking whether npm projects were found; if yes, npm-analysis then npm-license-analysis, otherwise both are skipped. Branch three: dockerfile-analysis. A parallel join waits for all branches, then cleanup runs and the process ends.</desc><defs><marker id="flow2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none" /></marker></defs><circle cx="180" cy="34" r="24" fill="var(--c-paper-2)" /><text x="180" y="38" text-anchor="middle" fill="currentColor" stroke="none">start</text><path d="M180 58 V76" marker-end="url(#flow2-a)" /><path d="M100 108 L180 78 L260 108 L180 138 z" fill="var(--c-paper-2)" /><text x="180" y="112" text-anchor="middle" fill="currentColor" stroke="none">parallel split</text><rect x="70" y="160" width="220" height="28" rx="2" fill="var(--c-paper-2)" /><text x="180" y="178" text-anchor="middle" fill="currentColor" stroke="none">maven-module-identification</text><path d="M180 188 V210" marker-end="url(#flow2-a)" /><path d="M70 240 L180 210 L290 240 L180 270 z" fill="var(--c-paper-2)" /><text x="180" y="244" text-anchor="middle" fill="currentColor" stroke="none">Maven modules found?</text><path d="M180 270 V292" marker-end="url(#flow2-a)" /><text x="188" y="286" fill="currentColor" stroke="none">yes</text><rect x="70" y="292" width="220" height="28" rx="2" fill="var(--c-paper-2)" /><text x="180" y="310" text-anchor="middle" fill="currentColor" stroke="none">maven-analysis</text><path d="M180 320 V338" marker-end="url(#flow2-a)" /><rect x="70" y="338" width="220" height="28" rx="2" fill="var(--c-paper-2)" /><text x="180" y="356" text-anchor="middle" fill="currentColor" stroke="none">maven-license-analysis</text><path d="M180 366 V383" marker-end="url(#flow2-a)" /><circle cx="180" cy="390" r="7" fill="var(--c-paper-2)" /><path d="M70 240 H46 V390 H171" marker-end="url(#flow2-a)" /><text x="58" y="232" fill="currentColor" stroke="none">no</text><path d="M187 390 H338" /><path d="M20 174 H68" marker-end="url(#flow2-a)" /><rect x="70" y="440" width="220" height="28" rx="2" fill="var(--c-paper-2)" /><text x="180" y="458" text-anchor="middle" fill="currentColor" stroke="none">npm-project-identification</text><path d="M180 468 V490" marker-end="url(#flow2-a)" /><path d="M70 520 L180 490 L290 520 L180 550 z" fill="var(--c-paper-2)" /><text x="180" y="524" text-anchor="middle" fill="currentColor" stroke="none">npm projects found?</text><path d="M180 550 V572" marker-end="url(#flow2-a)" /><text x="188" y="566" fill="currentColor" stroke="none">yes</text><rect x="70" y="572" width="220" height="28" rx="2" fill="var(--c-paper-2)" /><text x="180" y="590" text-anchor="middle" fill="currentColor" stroke="none">npm-analysis</text><path d="M180 600 V618" marker-end="url(#flow2-a)" /><rect x="70" y="618" width="220" height="28" rx="2" fill="var(--c-paper-2)" /><text x="180" y="636" text-anchor="middle" fill="currentColor" stroke="none">npm-license-analysis</text><path d="M180 646 V663" marker-end="url(#flow2-a)" /><circle cx="180" cy="670" r="7" fill="var(--c-paper-2)" /><path d="M70 520 H46 V670 H171" marker-end="url(#flow2-a)" /><text x="58" y="512" fill="currentColor" stroke="none">no</text><path d="M187 670 H338" /><path d="M20 454 H68" marker-end="url(#flow2-a)" /><rect x="70" y="720" width="220" height="28" rx="2" fill="var(--c-paper-2)" /><text x="180" y="738" text-anchor="middle" fill="currentColor" stroke="none">dockerfile-analysis</text><path d="M20 734 H68" marker-end="url(#flow2-a)" /><path d="M290 734 H338" /><path d="M100 108 H20 V734" /><path d="M338 390 V830 H262" marker-end="url(#flow2-a)" /><path d="M100 830 L180 800 L260 830 L180 860 z" fill="var(--c-paper-2)" /><text x="180" y="834" text-anchor="middle" fill="currentColor" stroke="none">parallel join</text><path d="M180 860 V878" marker-end="url(#flow2-a)" /><rect x="70" y="878" width="220" height="28" rx="2" fill="var(--c-paper-2)" /><text x="180" y="896" text-anchor="middle" fill="currentColor" stroke="none">cleanup</text><path d="M180 906 V920" marker-end="url(#flow2-a)" /><circle cx="180" cy="936" r="16" fill="var(--c-paper-2)" /><text x="180" y="940" text-anchor="middle" fill="currentColor" stroke="none" font-size="10">end</text></svg></figure>
 
 ## Topics
 

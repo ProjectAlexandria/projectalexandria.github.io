@@ -32,3 +32,13 @@ test('content (F2): 404 must not carry the landing docker slip', async () => {
   const problems = await checkContent(fixture('content-bad'));
   assert.ok(problems.some((p) => p.includes('docker')), problems.join('\n'));
 });
+
+test('content (FAB-293): no built page may contain a mermaid code block', async () => {
+  const problems = await checkContent(fixture('content-bad'));
+  assert.ok(problems.some((p) => p.includes('understand/architecture/index.html') && p.includes('mermaid')), problems.join('\n'));
+});
+
+test('content (FAB-293): pages with inline SVG diagrams produce no mermaid problem', async () => {
+  const problems = await checkContent(fixture('content-good'));
+  assert.ok(!problems.some((p) => p.includes('mermaid')), problems.join('\n'));
+});

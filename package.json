@@ -12,6 +12,8 @@
     "preview": "astro preview",
     "check:links": "node scripts/check-links.mjs dist",
     "check:a11y": "node scripts/check-a11y.mjs dist",
+    "check:diagrams": "node scripts/check-diagrams.mjs dist",
+    "check:content": "node scripts/check-content.mjs dist",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
@@ -25,5 +27,10 @@
     "axe-core": "4.14.1",
     "linkinator": "8.1.0",
     "playwright": "1.66.1"
+  },
+  "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
   }
 }

@@ -6,6 +6,8 @@ prev: { link: /quickstart/, label: "Quickstart: docker-compose" }
 next: { link: /understand/architecture/, label: Architecture }
 ---
 
+Before you start, the `alexandria-default` process must be deployed ([Quickstart step 5](/quickstart/#5-deploy-the-analysis-process) or [Kubernetes step 5](/kubernetes/#5-deploy-the-analysis-process)). Otherwise the analysis has no process to run.
+
 You will point Alexandria at one local project, start an analysis and look at the rows it writes. About 5 minutes.
 
 ## 1. Put a project in the projects folder
@@ -46,7 +48,7 @@ docker compose exec db psql -U postgres -c '\dt'
 docker compose exec db psql -U postgres -c 'select count(*) from analysis;'
 ```
 
-Expected: the table list includes `analysis`, `project` and `version`, and the count is at least 1. If your project has a `pom.xml`, `maven_dependency` has rows too.
+These commands run `psql` inside the `db` container, so they use the container port 5432 and the host port does not matter. Expected: the table list includes `analysis`, `project` and `version`, and the count is at least 1. If your project has a `pom.xml`, `maven_dependency` has rows too.
 
 ## Where are the results?
 

@@ -58,10 +58,30 @@ kubectl -n alexandria wait \
 
 `ci-values.yaml` is sized for a single kind node. On a real cluster start from `kubernetes/alexandria/values.yaml` and pick a ReadWriteMany storage class for `persistence.alexandriadata.storageClassName`.
 
-## 5. You're done when…
+## 5. Deploy the analysis process
+
+As with compose, nothing deploys `alexandria-default.bpmn` into the engine for you. Start the port-forward, copy the file out of the config volume and deploy it:
 
 ```bash
 kubectl -n traefik port-forward svc/traefik 8080:80 &
+kubectl -n alexandria exec deploy/config-server -- \
+  cat /config/camunda/alexandria-default.bpmn > alexandria-default.bpmn
+curl -F deployment-name=alexandria-default \
+     -F deploy-changed-only=true \
+     -F data=@alexandria-default.bpmn \
+     http://localhost:8080/engine-rest/deployment/create
+curl http://localhost:8080/engine-rest/process-definition/key/alexandria-default
+```
+
+Expected output of the last call: JSON with `"key":"alexandria-default"`.
+
+:::note
+These steps are checked against the code; a full end-to-end run is still pending.
+:::
+
+## 6. You're done when…
+
+```bash
 curl http://localhost:8080/engine-rest/engine
 curl http://localhost:8080/grafana/api/health
 ```
@@ -71,7 +91,7 @@ Both calls answer with HTTP 200. `kubernetes/scripts/smoke.sh` runs these checks
 ## Good to know
 
 - The database password in the config volume is rewritten automatically to read from your secret. You do not edit it by hand, unlike on compose.
-- Postgres and SFTP are not exposed. Reach them with `kubectl -n alexandria port-forward svc/db 5432:5432` (or `svc/sftp 2222:2222`).
+- Postgres and SFTP are not exposed. Reach them with `kubectl -n alexandria port-forward svc/db 5432:5432` (or `svc/sftp 2222:2222`). Postgres listens on 5432 here. The compose host port 5342 does not apply.
 - The workers have no HTTP server, so readiness only shows that the process runs. Check the logs for `Started`.
 - All settings are in [`values.yaml`](https://github.com/ProjectAlexandria/docker-compose/blob/main/kubernetes/alexandria/values.yaml). The most used ones and the design notes are in the [chart run guide](https://github.com/ProjectAlexandria/docker-compose/blob/main/kubernetes/README.md) and [decision log](https://github.com/ProjectAlexandria/docker-compose/blob/main/kubernetes/DECISIONS.md).
 

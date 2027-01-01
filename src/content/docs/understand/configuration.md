@@ -20,7 +20,7 @@ Start from `.env.example` (`cp .env.example .env`). `.env` is git-ignored.
 | Variable | Default in `.env.example` | Meaning |
 |---|---|---|
 | `HTTP_PORT` | `8080` | Host port for engine, Grafana and the Traefik dashboard |
-| `POSTGRES_PORT` | `5342` | Host port for PostgreSQL. The value is `5342`, not the usual 5432; it works as a host port |
+| `POSTGRES_PORT` | `5342` | Host port for PostgreSQL. The example publishes Postgres on host port **5342**, not the usual 5432. You can change it in `.env`. The container always listens on 5432, and services inside the stack connect to `db:5432` |
 | `POSTGRES_BIND` | `127.0.0.1` | Host interface for the Postgres port; `127.0.0.1` means this machine only |
 | `SSH_PORT` | `2222` | Host port for SFTP |
 | `POSTGRES_PASSWORD` | placeholder | Password of user `postgres`. Required. Also used by Grafana |

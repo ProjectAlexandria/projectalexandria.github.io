@@ -12,6 +12,8 @@
     "preview": "astro preview",
     "check:links": "node scripts/check-links.mjs dist",
     "check:a11y": "node scripts/check-a11y.mjs dist",
+    "check:diagrams": "node scripts/check-diagrams.mjs dist",
+    "check:content": "node scripts/check-content.mjs dist",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {

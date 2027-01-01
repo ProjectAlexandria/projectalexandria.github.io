@@ -14,4 +14,6 @@ Everything for contributors lives next to the code.
 
 **The one rule:** never push to `main`. Open a pull request per repository; merge in the order of `repos.txt`.
 
+Where Alexandria comes from: [Origin and motivation](/background/origin/).
+
 The site you are reading is in [projectalexandria.github.io](https://github.com/ProjectAlexandria/projectalexandria.github.io).

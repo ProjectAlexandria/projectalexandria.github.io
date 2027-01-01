@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,7 +7,17 @@ const NOT_FOUND_LINKS = ['/', '/quickstart/', '/understand/architecture/'];
 
 const h1Of = (html) => (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;|&apos;/g, "'").trim();
 
-/** Checks the landing diagram (F1) and the dedicated 404 page (F2) in a built site. */
+async function htmlFiles(dir) {
+  const out = [];
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...(await htmlFiles(full)));
+    else if (e.name.endsWith('.html')) out.push(full);
+  }
+  return out;
+}
+
+/** Checks the landing diagram (F1), the dedicated 404 page (F2) and that no page ships a raw Mermaid block. */
 export async function checkContent(root) {
   const problems = [];
   const landing = await readFile(path.join(root, 'index.html'), 'utf8');
@@ -20,6 +30,13 @@ export async function checkContent(root) {
     if (!nf.includes(`href="${href}"`)) problems.push(`404.html: missing link to ${href}`);
   }
   if (/docker compose/.test(nf)) problems.push('404.html: contains landing docker slip');
+
+  for (const file of await htmlFiles(root)) {
+    const html = await readFile(file, 'utf8');
+    if (/language-mermaid|data-language="mermaid"/.test(html)) {
+      problems.push(`${path.relative(root, file)}: mermaid code block not rendered (use inline SVG)`);
+    }
+  }
   return problems;
 }
 

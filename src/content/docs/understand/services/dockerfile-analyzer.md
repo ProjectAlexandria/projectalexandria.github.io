@@ -1,10 +1,18 @@
 ---
 title: "dockerfile-analyzer"
-description: Analyses the Dockerfiles of a project.
+description: Finds Dockerfiles and the images they use.
+card:
+  role: "Worker"
+  image: "ghcr.io/projectalexandria/dockerfile-analyzer:main"
+  repo: "ProjectAlexandria/dockerfile-analyzer"
+  ports: "none"
+  io: "/alexandriadata/<analysis-id> → docker_file, docker_image, docker_image_file"
 ---
 
-Analyses the Dockerfiles of a project.
+Finds Dockerfiles and the images they use.
 
-:::note[Stub]
-This page is a placeholder. The Technical Writer fills in the content.
-:::
+Topic: `dockerfile-analysis`. It scans the analysis folder for Dockerfiles and records the files and the base images they reference (without tag).
+
+Config file: `alexandria-dockerfile-analyzer/application.yml`.
+
+[Back to all services](/understand/services/)

@@ -48,6 +48,14 @@ export default defineConfig({
             { label: 'Stop, reset, cleanup', link: '/operate/cleanup/' },
           ],
         },
+        {
+          label: 'Background',
+          collapsed: true,
+          items: [
+            { label: 'Origin and motivation', link: '/background/origin/' },
+            { label: 'Design background', link: '/background/design/' },
+          ],
+        },
         { label: 'Contribute', link: '/contribute/' },
       ],
     }),

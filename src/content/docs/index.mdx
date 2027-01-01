@@ -18,11 +18,25 @@ hero:
 
 Alexandria looks at your source projects and records what it finds: **Maven and npm dependencies, their licenses, and the base images in your Dockerfiles**. The result is stored in a PostgreSQL database that you can query or chart.
 
-```mermaid
-flowchart LR
-  A[Your projects<br/>folder, GitHub, GitLab] --> B[Workflow engine<br/>+ analysis workers]
-  B --> C[(PostgreSQL)]
-```
+<figure class="flow">
+  <svg role="img" aria-labelledby="flow-title flow-desc" viewBox="0 0 680 220" width="100%" fill="none" stroke="currentColor" stroke-width="1.5" font-family="var(--sl-font-mono)" font-size="14">
+    <title id="flow-title">How Alexandria works</title>
+    <desc id="flow-desc">Your projects (a folder, GitHub or GitLab) are read by the workflow engine and analysis workers, which store the results in PostgreSQL.</desc>
+    <defs>
+      <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none" /></marker>
+    </defs>
+    <rect x="8" y="60" width="220" height="100" rx="2" />
+    <text x="118" y="100" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Your projects</text>
+    <text x="118" y="124" text-anchor="middle" fill="currentColor" stroke="none">folder, GitHub, GitLab</text>
+    <rect x="270" y="60" width="190" height="100" rx="2" />
+    <text x="365" y="100" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">Workflow engine</text>
+    <text x="365" y="124" text-anchor="middle" fill="currentColor" stroke="none">+ analysis workers</text>
+    <path d="M502 60 v100 M502 60 a34 12 0 0 1 136 0 v100 a34 12 0 0 1 -136 0 M502 60 a34 12 0 0 0 136 0" />
+    <text x="570" y="120" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">PostgreSQL</text>
+    <path d="M230 110 H268" marker-end="url(#flow-arrow)" />
+    <path d="M462 110 H500" marker-end="url(#flow-arrow)" />
+  </svg>
+</figure>
 
 You point it at a folder (or a GitHub organisation or GitLab group), it runs one analysis per project version, and the rows land in the database.
 
